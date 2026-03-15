@@ -14,3 +14,43 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns AI-generated encyclopedia content for a topic
+ * @summary Search for a topic
+ */
+export const SearchGrokipediaBody = zod.object({
+  query: zod.string(),
+});
+
+export const SearchGrokipediaResponse = zod.object({
+  title: zod.string(),
+  meta: zod.string(),
+  summary: zod.string(),
+  article: zod.string(),
+  imageQueries: zod.array(zod.string()),
+  videoTitles: zod.array(zod.string()),
+  relatedTopics: zod.array(
+    zod.object({
+      title: zod.string(),
+      snippet: zod.string(),
+    }),
+  ),
+});
+
+/**
+ * Conversational AI assistant for Grokipedia
+ * @summary Chat with Smile AI assistant
+ */
+export const ChatGrokipediaBody = zod.object({
+  messages: zod.array(
+    zod.object({
+      role: zod.enum(["user", "assistant"]),
+      content: zod.string(),
+    }),
+  ),
+});
+
+export const ChatGrokipediaResponse = zod.object({
+  reply: zod.string(),
+});

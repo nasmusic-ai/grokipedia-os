@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -10,6 +9,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: grokipedia
+    description: Grokipedia AI operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,56 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /grokipedia/search:
+    post:
+      operationId: searchGrokipedia
+      tags: [grokipedia]
+      summary: Search for a topic
+      description: Returns AI-generated encyclopedia content for a topic
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SearchRequest"
+      responses:
+        "200":
+          description: Encyclopedia article content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResult"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /grokipedia/chat:
+    post:
+      operationId: chatGrokipedia
+      tags: [grokipedia]
+      summary: Chat with Smile AI assistant
+      description: Conversational AI assistant for Grokipedia
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: AI chat response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +84,85 @@ components:
           type: string
       required:
         - status
-
+    SearchRequest:
+      type: object
+      properties:
+        query:
+          type: string
+      required:
+        - query
+    SearchResult:
+      type: object
+      properties:
+        title:
+          type: string
+        meta:
+          type: string
+        summary:
+          type: string
+        article:
+          type: string
+        imageQueries:
+          type: array
+          items:
+            type: string
+        videoTitles:
+          type: array
+          items:
+            type: string
+        relatedTopics:
+          type: array
+          items:
+            $ref: "#/components/schemas/RelatedTopic"
+      required:
+        - title
+        - meta
+        - summary
+        - article
+        - imageQueries
+        - videoTitles
+        - relatedTopics
+    RelatedTopic:
+      type: object
+      properties:
+        title:
+          type: string
+        snippet:
+          type: string
+      required:
+        - title
+        - snippet
+    ChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+      required:
+        - role
+        - content
+    ChatRequest:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+      required:
+        - messages
+    ChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+      required:
+        - reply
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

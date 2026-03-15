@@ -5,18 +5,28 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  ChatRequest,
+  ChatResponse,
+  ErrorResponse,
+  HealthStatus,
+  SearchRequest,
+  SearchResult,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +109,177 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Returns AI-generated encyclopedia content for a topic
+ * @summary Search for a topic
+ */
+export const getSearchGrokipediaUrl = () => {
+  return `/api/grokipedia/search`;
+};
+
+export const searchGrokipedia = async (
+  searchRequest: SearchRequest,
+  options?: RequestInit,
+): Promise<SearchResult> => {
+  return customFetch<SearchResult>(getSearchGrokipediaUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(searchRequest),
+  });
+};
+
+export const getSearchGrokipediaMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof searchGrokipedia>>,
+    TError,
+    { data: BodyType<SearchRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof searchGrokipedia>>,
+  TError,
+  { data: BodyType<SearchRequest> },
+  TContext
+> => {
+  const mutationKey = ["searchGrokipedia"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof searchGrokipedia>>,
+    { data: BodyType<SearchRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return searchGrokipedia(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type SearchGrokipediaMutationResult = NonNullable<
+  Awaited<ReturnType<typeof searchGrokipedia>>
+>;
+export type SearchGrokipediaMutationBody = BodyType<SearchRequest>;
+export type SearchGrokipediaMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Search for a topic
+ */
+export const useSearchGrokipedia = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof searchGrokipedia>>,
+    TError,
+    { data: BodyType<SearchRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof searchGrokipedia>>,
+  TError,
+  { data: BodyType<SearchRequest> },
+  TContext
+> => {
+  return useMutation(getSearchGrokipediaMutationOptions(options));
+};
+
+/**
+ * Conversational AI assistant for Grokipedia
+ * @summary Chat with Smile AI assistant
+ */
+export const getChatGrokipediaUrl = () => {
+  return `/api/grokipedia/chat`;
+};
+
+export const chatGrokipedia = async (
+  chatRequest: ChatRequest,
+  options?: RequestInit,
+): Promise<ChatResponse> => {
+  return customFetch<ChatResponse>(getChatGrokipediaUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(chatRequest),
+  });
+};
+
+export const getChatGrokipediaMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof chatGrokipedia>>,
+    TError,
+    { data: BodyType<ChatRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof chatGrokipedia>>,
+  TError,
+  { data: BodyType<ChatRequest> },
+  TContext
+> => {
+  const mutationKey = ["chatGrokipedia"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof chatGrokipedia>>,
+    { data: BodyType<ChatRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return chatGrokipedia(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ChatGrokipediaMutationResult = NonNullable<
+  Awaited<ReturnType<typeof chatGrokipedia>>
+>;
+export type ChatGrokipediaMutationBody = BodyType<ChatRequest>;
+export type ChatGrokipediaMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Chat with Smile AI assistant
+ */
+export const useChatGrokipedia = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof chatGrokipedia>>,
+    TError,
+    { data: BodyType<ChatRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof chatGrokipedia>>,
+  TError,
+  { data: BodyType<ChatRequest> },
+  TContext
+> => {
+  return useMutation(getChatGrokipediaMutationOptions(options));
+};

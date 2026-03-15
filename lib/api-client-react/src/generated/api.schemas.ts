@@ -8,3 +8,47 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface SearchRequest {
+  query: string;
+}
+
+export interface RelatedTopic {
+  title: string;
+  snippet: string;
+}
+
+export interface SearchResult {
+  title: string;
+  meta: string;
+  summary: string;
+  article: string;
+  imageQueries: string[];
+  videoTitles: string[];
+  relatedTopics: RelatedTopic[];
+}
+
+export type ChatMessageRole =
+  (typeof ChatMessageRole)[keyof typeof ChatMessageRole];
+
+export const ChatMessageRole = {
+  user: "user",
+  assistant: "assistant",
+} as const;
+
+export interface ChatMessage {
+  role: ChatMessageRole;
+  content: string;
+}
+
+export interface ChatRequest {
+  messages: ChatMessage[];
+}
+
+export interface ChatResponse {
+  reply: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

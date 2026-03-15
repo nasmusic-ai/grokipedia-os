@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@200;300;400&family=Jost:wght@100;200;300;400&family=Raleway:wght@100;200;300&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --bg: #000;
+  --tb-bg: rgba(175,175,195,.10);
+  --border: rgba(255,255,255,.12);
+  --sb-bg: rgba(255,255,255,.06);
+  --txt: rgba(255,255,255,.88);
+  --txt2: rgba(255,255,255,.38);
+  --txt3: rgba(255,255,255,.44);
+  --drw: rgba(9,9,15,.96);
+  --drw-b: rgba(255,255,255,.09);
+  --mhov: rgba(255,255,255,.04);
+  --mic: rgba(255,255,255,.44);
+  --mt: rgba(255,255,255,.64);
+  --mth: rgba(255,255,255,.92);
+  --div: rgba(255,255,255,.07);
+  --chip: rgba(255,255,255,.04);
+  --chipt: rgba(255,255,255,.46);
+  --chatbg: rgba(7,7,13,.96);
+  --chatib: rgba(255,255,255,.05);
+  --thic: rgba(255,255,255,.58);
+  --tbtit: rgba(255,255,255,.88);
+}
+
+:root.light {
+  --bg: #f1f1f5;
+  --tb-bg: rgba(220,220,232,.82);
+  --border: rgba(0,0,0,.09);
+  --sb-bg: rgba(0,0,0,.04);
+  --txt: rgba(8,8,18,.88);
+  --txt2: rgba(8,8,18,.36);
+  --txt3: rgba(8,8,18,.42);
+  --drw: rgba(238,238,248,.97);
+  --drw-b: rgba(0,0,0,.08);
+  --mhov: rgba(0,0,0,.04);
+  --mic: rgba(28,28,48,.42);
+  --mt: rgba(18,18,38,.64);
+  --mth: rgba(8,8,28,.92);
+  --div: rgba(0,0,0,.07);
+  --chip: rgba(0,0,0,.05);
+  --chipt: rgba(18,18,38,.50);
+  --chatbg: rgba(246,246,252,.97);
+  --chatib: rgba(0,0,0,.05);
+  --thic: rgba(28,28,58,.58);
+  --tbtit: rgba(12,12,32,.85);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Jost', sans-serif;
+  overflow-x: hidden;
+  transition: background .35s, color .35s;
+}
+
+@keyframes logoIn {
+  from { opacity: 0; transform: scale(.7) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes fu {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes smFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes smPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes ringPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+@keyframes bk {
+  0%, 100% { opacity: .2; }
+  50% { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes sh {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes lbf {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
